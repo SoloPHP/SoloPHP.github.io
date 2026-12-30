@@ -9,7 +9,15 @@ const packageDocs = [
   { text: 'Input', link: 'https://solophp.github.io/Input/' },
   { text: 'Validator', link: 'https://solophp.github.io/Validator/' },
   { text: 'Repository', link: 'https://solophp.github.io/Repository/' },
+  { text: 'Cache', link: 'https://solophp.github.io/Cache/' },
+  { text: 'Logger', link: 'https://solophp.github.io/Logger/' },
+  { text: 'Dotenv', link: 'https://solophp.github.io/Dotenv/' },
+  { text: 'Event Dispatcher', link: 'https://solophp.github.io/Event-Dispatcher/' },
+  { text: 'Job Queue', link: 'https://solophp.github.io/Job-Queue/' },
+  { text: 'Tokens', link: 'https://solophp.github.io/Tokens/' },
   { text: 'Auth', link: 'https://solophp.github.io/Auth/' },
+  { text: 'HTTP Client', link: 'https://solophp.github.io/HTTP-Client/' },
+  { text: 'Image', link: 'https://solophp.github.io/Image/' },
   { text: 'Inertia', link: 'https://solophp.github.io/Inertia/' }
 ]
 

@@ -35,11 +35,11 @@ curl http://127.0.0.1:8000/tasks
 | `config/routes.php` | Every route, one line per module. |
 | `src/Modules/Task/` | The module to copy: model, repository, inputs, controller, resource and routes, in one folder. |
 | `src/Modules/Home/` | A module of one class: an endpoint without a table, so it has no model, inputs or resource. |
-| `src/` | What the modules share: `Http/` (middleware, `JsonResponse`, exceptions), `Input/` (casters, processors, generators), `Support/`, `Validation/`, `Database/` and `Providers/`. |
+| `src/` | What the modules share: `Http/` (middleware, `JsonResponse`, exceptions), `Input/` (casters, processors, generators), `Validation/`, `Database/` and `Providers/`. |
 | `database/migrations/` | Forward-only migrations, applied in file name order. |
 | `tests/Feature/` | Tests that send requests through the whole application. |
 
-Everything else is built by the container from its constructor. A controller asks for a repository, the repository asks for the DBAL `Connection`, and the container passes each one in.
+The container reads constructor types to build each controller and its repository. All repositories share the `Database` registered by `DatabaseServiceProvider`.
 
 ## Add a Module
 
@@ -123,7 +123,9 @@ final readonly class Note
 }
 ```
 
-The repository extends `Solo\Repository\Repository`. Its `Mapping` names the table, the type of each column and how a row becomes a `Note`; in return, `read()` gives `find()`, `findBy()` and `count()`, and `insertGetId()`, `update()` and `delete()` write. `create()` adds the timestamp, as `TaskRepository` does. Create `src/Modules/Note/NoteRepository.php`:
+Like the starter's `TaskRepository`, `NoteRepository` extends `MappedRepository` from [Solo Repository](https://solophp.github.io/Repository/). Its `mapping()` method defines the table, column types and how to turn each row into a `Note`. The `create()` method adds a timestamp and calls `insertAndFetch()` to return the saved note with its new ID.
+
+Create `src/Modules/Note/NoteRepository.php`.
 
 ```php
 <?php
@@ -133,27 +135,26 @@ declare(strict_types=1);
 namespace App\Modules\Note;
 
 use DateTimeImmutable;
-use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Types\Types;
-use LogicException;
+use Solo\Repository\MappedRepository;
 use Solo\Repository\Mapping;
-use Solo\Repository\Repository;
+use Solo\Repository\Type;
 
-/** @extends Repository<Note> */
-final readonly class NoteRepository extends Repository
+/** @extends MappedRepository<Note> */
+final readonly class NoteRepository extends MappedRepository
 {
-    public function __construct(Connection $connection)
+    /** @return Mapping<Note> */
+    public static function mapping(): Mapping
     {
-        parent::__construct($connection, new Mapping(
+        return new Mapping(
             table: 'notes',
             columns: [
-                'id' => Types::INTEGER,
-                'title' => Types::STRING,
-                'body' => Types::TEXT,
-                'created_at' => Types::DATETIME_IMMUTABLE,
+                'id' => Type::Integer,
+                'title' => Type::String,
+                'body' => Type::Text,
+                'created_at' => Type::DateTime,
             ],
             hydrate: self::hydrate(...),
-        ));
+        );
     }
 
     /** @param array<string, mixed> $row */
@@ -166,14 +167,12 @@ final readonly class NoteRepository extends Repository
     /** @param array<string, mixed> $fields */
     public function create(array $fields): Note
     {
-        $id = $this->insertGetId($fields + ['created_at' => new DateTimeImmutable()]);
-
-        return $this->read()->find($id) ?? throw new LogicException("Note $id is missing right after its insert");
+        return $this->insertAndFetch($fields + ['created_at' => new DateTimeImmutable()]);
     }
 }
 ```
 
-No provider is needed: the constructor asks for the `Connection` that `DatabaseServiceProvider` registers, so the container builds the repository by itself.
+The inherited constructor takes a `Database`, so the container can build `NoteRepository` without a new provider.
 
 ### 3. The Input
 
@@ -241,7 +240,9 @@ final class NoteResource
 }
 ```
 
-The controller stays thin: it turns the request into an input, hands it to the repository and writes the result with `JsonResponse`. A row read by id goes through `Records::findOrFail()`, which throws `NotFoundException` when the table has no such row, and `ErrorMiddleware` answers with a 404. Create `src/Modules/Note/NoteController.php`:
+The controller uses `all()` to list the 50 newest notes and `findOrFail()` to fetch one by ID. If the note is missing, `findOrFail()` throws `RecordNotFoundException` and `ErrorMiddleware` returns a 404. The `store()` action validates the request, saves the note and returns its URL in the `Location` header.
+
+Create `src/Modules/Note/NoteController.php`.
 
 ```php
 <?php
@@ -252,7 +253,6 @@ namespace App\Modules\Note;
 
 use App\Http\JsonResponse;
 use App\Modules\Note\Inputs\NoteStoreInput;
-use App\Support\Records;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Solo\Input\InputFactory;
@@ -270,7 +270,7 @@ final readonly class NoteController
 
     public function index(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $notes = $this->notes->read()->findBy([], ['id' => 'DESC'], limit: 50);
+        $notes = $this->notes->all(['id' => 'DESC'], limit: 50);
 
         return JsonResponse::data($response, NoteResource::collection($notes));
     }
@@ -281,7 +281,7 @@ final readonly class NoteController
         ResponseInterface $response,
         array $params,
     ): ResponseInterface {
-        $note = Records::findOrFail($this->notes, (int) $params['id']);
+        $note = $this->notes->findOrFail((int) $params['id']);
 
         return JsonResponse::data($response, NoteResource::make($note));
     }
@@ -325,7 +325,7 @@ final class NoteRoutes
 }
 ```
 
-Then add one line to `config/routes.php`:
+Import `NoteRoutes` in `config/routes.php` and register it alongside `TaskRoutes`.
 
 ```php
 use App\Modules\Home\HomeController;
@@ -397,6 +397,14 @@ final class NoteTest extends TestCase
 
         $note = $this->data($this->request('GET', "/notes/$id"));
         self::assertSame('Small PSR packages', $note['body'] ?? null);
+    }
+
+    public function testMissingNoteReturnsNotFound(): void
+    {
+        $response = $this->request('GET', '/notes/99');
+
+        self::assertSame(404, $response->getStatusCode());
+        self::assertSame(['error' => 'NOT_FOUND'], $this->json($response));
     }
 
     public function testTitleIsRequired(): void
@@ -488,9 +496,15 @@ final class EventServiceProvider
 }
 ```
 
-Add it to `config/providers.php`:
+Import and register `EventServiceProvider` in `config/providers.php`.
 
 ```php
+use App\Providers\DatabaseServiceProvider;
+use App\Providers\EventServiceProvider; // [!code ++]
+use App\Providers\HttpServiceProvider;
+use App\Providers\InputServiceProvider;
+use App\Providers\LoggingServiceProvider;
+
 return [
     HttpServiceProvider::class,
     LoggingServiceProvider::class,

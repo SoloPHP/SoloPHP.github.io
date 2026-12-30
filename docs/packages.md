@@ -1,6 +1,8 @@
 # Packages
 
-Every package installs on its own with `composer require` and runs on PHP 8.3 or later, except Container, which needs PHP 8.4. A name links to the package's documentation: its own site, or its README on GitHub for a package without one. The version comes from Packagist and links there.
+Install any library with `composer require`. Select its name to open the documentation or its version to visit Packagist.
+
+Most libraries require PHP 8.3 or later. Contracts and HTTP Emitter support PHP 8.1 and later. Container and both starters require PHP 8.4 or later.
 
 ## Starters
 

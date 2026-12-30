@@ -15,6 +15,14 @@ npm run build     # into docs/.vitepress/dist
 
 ## Where the Package Docs Live
 
-Each package publishes its documentation from its own repository as a project site under this domain. Examples include [Application](https://solophp.github.io/Application/), [Router](https://solophp.github.io/Router/), [Container](https://solophp.github.io/Container/), [Input](https://solophp.github.io/Input/), [Validator](https://solophp.github.io/Validator/), [Repository](https://solophp.github.io/Repository/), [Auth](https://solophp.github.io/Auth/) and [Inertia](https://solophp.github.io/Inertia/).
+The [package catalog](https://solophp.github.io/packages.html) links to each library's documentation. Contracts, HTTP Emitter, Rate Limiter and Vite use their GitHub READMEs. The other libraries publish these sites from their own repositories.
+
+| Category | Documentation |
+|---|---|
+| HTTP kernel | [Application](https://solophp.github.io/Application/), [Router](https://solophp.github.io/Router/), [Container](https://solophp.github.io/Container/) |
+| Input | [Input](https://solophp.github.io/Input/), [Validator](https://solophp.github.io/Validator/) |
+| Data | [Repository](https://solophp.github.io/Repository/), [Cache](https://solophp.github.io/Cache/) |
+| Infrastructure | [Logger](https://solophp.github.io/Logger/), [Dotenv](https://solophp.github.io/Dotenv/), [Event Dispatcher](https://solophp.github.io/Event-Dispatcher/), [Job Queue](https://solophp.github.io/Job-Queue/), [Tokens](https://solophp.github.io/Tokens/), [Auth](https://solophp.github.io/Auth/), [HTTP Client](https://solophp.github.io/HTTP-Client/), [Image](https://solophp.github.io/Image/) |
+| Frontend | [Inertia](https://solophp.github.io/Inertia/) |
 
 A project site is served at `/<Repository>/` beside this site, so no page or folder here may take the name of a repository. This site links to the package docs by their full URLs.

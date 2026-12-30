@@ -42,9 +42,9 @@ features:
     linkText: Infrastructure packages
   - icon: ⚡
     title: Frontend
-    details: 'Inertia: Inertia.js 3 for any PSR-7 and PSR-15 application, with partial reloads, deferred props, SSR and Precognition.'
+    details: 'Inertia connects PSR-7 and PSR-15 applications to Inertia.js 3. Vite loads scripts and styles from the dev server or a production build.'
     link: /packages#frontend
-    linkText: Inertia adapter
+    linkText: Frontend packages
   - icon: 🚀
     title: Starters
     details: 'A JSON API and an Inertia + Svelte application that wire the packages together and pass PHPUnit, PHPStan at level max and PSR-12.'
@@ -89,7 +89,7 @@ npm run dev       # in a second terminal: Vite with hot reload
 
 :::
 
-Both need PHP 8.4 and Composer, and the Inertia starter also needs Node.js. [Getting Started](/guide/getting-started) walks through the JSON API starter, from the install to a module of your own with its tests; [Inertia Starter](/guide/inertia) covers the other one.
+Both starters require PHP 8.4 or later and Composer. The Inertia starter also needs Node.js. [Getting Started](/guide/getting-started) walks you through building and testing a JSON API module. [Inertia Starter](/guide/inertia) shows how to add a Svelte page.
 
 Or take a single package into any project:
 
@@ -125,6 +125,7 @@ Every name in that tree is a class you can open: the middleware and the controll
 
 ## Requirements
 
-- PHP 8.3 or later for the packages; [Container](https://solophp.github.io/Container/) and the starters need PHP 8.4.
+- Most libraries require PHP 8.3 or later. [Contracts](https://github.com/SoloPHP/Contracts#readme) and [HTTP Emitter](https://github.com/SoloPHP/HTTP-Emitter#readme) support PHP 8.1 and later.
+- [Container](https://solophp.github.io/Container/) and both starters require PHP 8.4 or later.
 - [Composer](https://getcomposer.org), and Node.js for the Inertia starter.
 - Every package is released under the MIT License.
