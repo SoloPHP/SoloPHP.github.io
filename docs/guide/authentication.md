@@ -10,6 +10,8 @@ Add sign-in to the [Skeleton JSON API](/guide/getting-started) with [Solo Auth](
 
 Only `/me` and `/logout` require a token. The starter's existing routes, including `/tasks`, stay public. You can follow this guide without building the Notes module.
 
+For a browser app with a session cookie, follow [Authentication with Inertia and Svelte](/guide/inertia-authentication).
+
 ## Install Auth
 
 Use a local Skeleton project with PHP 8.4+, Composer, `pdo_sqlite`, `mbstring` and the PHP `redis` extension. The commands below also use curl and a standalone Redis 6.0+ server. If you already have a project, run just the last command from its root.

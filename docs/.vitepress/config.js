@@ -2,8 +2,9 @@ import { defineConfig } from 'vitepress'
 
 const starterGuides = [
   { text: 'Getting Started', link: '/guide/getting-started' },
-  { text: 'Authentication', link: '/guide/authentication' },
-  { text: 'Inertia Starter', link: '/guide/inertia' }
+  { text: 'API Authentication', link: '/guide/authentication' },
+  { text: 'Inertia Starter', link: '/guide/inertia' },
+  { text: 'Inertia Authentication', link: '/guide/inertia-authentication' }
 ]
 
 // The user site, served at the root of solophp.github.io. Each package publishes its own docs as a

@@ -38,7 +38,10 @@ One module, a task list, shows the parts of Inertia working together:
 - **Redirects with messages.** A saved form redirects, and the layout shows the message from the next page's flash data.
 - **Partial reloads.** The search and the filter reload only the list, not the whole page.
 - **Deferred and once props.** The statistics load right after the page, in a request of their own, and the navigation is sent once and kept by the client.
-- **Security without a session.** Forms are checked for an `XSRF-TOKEN`, and errors and messages cross the redirect in a cookie signed with `APP_KEY`.
+- **Live updates.** When you change a task in another tab, the list and statistics refresh with the current filters.
+- **Form protection.** The starter checks the `X-XSRF-TOKEN` header against the `XSRF-TOKEN` cookie. A separate cookie signed with `APP_KEY` carries errors and messages across redirects.
+
+The starter's pages are public. Follow [Authentication with Inertia and Svelte](/guide/inertia-authentication) to add a login form, a protected account page and sign-out.
 
 | Package | Role here |
 |---|---|
