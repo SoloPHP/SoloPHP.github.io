@@ -9,6 +9,7 @@ const packageDocs = [
   { text: 'Input', link: 'https://solophp.github.io/Input/' },
   { text: 'Validator', link: 'https://solophp.github.io/Validator/' },
   { text: 'Repository', link: 'https://solophp.github.io/Repository/' },
+  { text: 'Auth', link: 'https://solophp.github.io/Auth/' },
   { text: 'Inertia', link: 'https://solophp.github.io/Inertia/' }
 ]
 
