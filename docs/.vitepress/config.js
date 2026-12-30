@@ -1,5 +1,11 @@
 import { defineConfig } from 'vitepress'
 
+const starterGuides = [
+  { text: 'Getting Started', link: '/guide/getting-started' },
+  { text: 'Authentication', link: '/guide/authentication' },
+  { text: 'Inertia Starter', link: '/guide/inertia' }
+]
+
 // The user site, served at the root of solophp.github.io. Each package publishes its own docs as a
 // project site at /<Repository>/ beside it, so no page or folder here may take a repository's name.
 const packageDocs = [
@@ -43,8 +49,7 @@ export default defineConfig({
     logo: '/logo.svg',
 
     nav: [
-      { text: 'Getting Started', link: '/guide/getting-started' },
-      { text: 'Inertia Starter', link: '/guide/inertia' },
+      { text: 'Guides', items: starterGuides, activeMatch: '^/guide/' },
       { text: 'Packages', link: '/packages' },
       {
         text: 'Docs',
@@ -61,11 +66,8 @@ export default defineConfig({
 
     sidebar: [
       {
-        text: 'Starters',
-        items: [
-          { text: 'Getting Started', link: '/guide/getting-started' },
-          { text: 'Inertia Starter', link: '/guide/inertia' }
-        ]
+        text: 'Starter Guides',
+        items: starterGuides
       },
       {
         text: 'Packages',

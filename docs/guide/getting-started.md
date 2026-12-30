@@ -554,6 +554,7 @@ The skeleton runs on MySQL and PostgreSQL too: set `DB_DRIVER` and the `DB_*` va
 
 ## Next Steps
 
+- [Authentication](/guide/authentication) adds password sign-in, a protected profile endpoint and sign-out to the JSON API.
 - `TaskIndexInput` and `TaskController::index()` in the skeleton show filters, search, sorting and pagination.
 - `GET /tasks/schema` answers with the input contract of `POST /tasks`, built from `TaskStoreInput` by `InputFactory::schema()`.
 - [Input](https://solophp.github.io/Input/): casters, processors, nested inputs and partial updates.

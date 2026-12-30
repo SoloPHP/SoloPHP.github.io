@@ -89,7 +89,11 @@ npm run dev       # in a second terminal: Vite with hot reload
 
 :::
 
-Both starters require PHP 8.4 or later and Composer. The Inertia starter also needs Node.js. [Getting Started](/guide/getting-started) walks you through building and testing a JSON API module. [Inertia Starter](/guide/inertia) shows how to add a Svelte page.
+Both starters require PHP 8.4 or later and Composer. The Inertia starter also needs Node.js.
+
+- [Getting Started](/guide/getting-started) walks you through building and testing a JSON API module.
+- [Authentication](/guide/authentication) shows how to sign in and protect an API route with a bearer token.
+- [Inertia Starter](/guide/inertia) shows how to add a Svelte page.
 
 Or take a single package into any project:
 
